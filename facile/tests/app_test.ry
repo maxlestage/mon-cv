@@ -1,0 +1,34 @@
+# Les tests du CV : `facile test facile` les lance contre l'application, en mémoire.
+
+test "la page française répond"
+  r = client.get("/")
+  assert_eq(r.status 200)
+  assert(r.body.contains("<html lang=\"fr\">") "la page est en français")
+  assert(r.body.contains("Expérience professionnelle") "la section des expériences est là")
+  assert(r.body.contains("Orange S.A") "la première expérience est là")
+end
+
+test "la page anglaise répond"
+  r = client.get("/en")
+  assert_eq(r.status 200)
+  assert(r.body.contains("<html lang=\"en\">") "la page est en anglais")
+  assert(r.body.contains("Professional experience") "les titres sont traduits")
+end
+
+test "chaque section du menu existe"
+  r = client.get("/")
+  ["about" "experience" "formation" "competences" "atouts" "autres" "contact"].each { |id|
+    assert(r.body.contains("id=\"{id}\"") "la section {id} existe")
+  }
+end
+
+test "les fichiers statiques sont servis"
+  assert_eq(client.get("/static/css/cv.css").status 200)
+  assert_eq(client.get("/static/js/cv.js").status 200)
+  assert_eq(client.get("/static/img/profile.jpg").status 200)
+end
+
+test "l'application est installable"
+  assert_eq(client.get("/manifest.webmanifest").status 200)
+  assert_eq(client.get("/health").json.status "ok")
+end

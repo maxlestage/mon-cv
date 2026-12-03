@@ -53,3 +53,10 @@ dépôt GitHub → activer les **Automatic deploys** sur `master`.
 > Heroku utilise le buildpack **Node.js** (npm), pas Bun : il lit `package.json`
 > et ignore `bun.lock`. Les `devDependencies` (Vite, plugins) sont installées le
 > temps du build puis élaguées ; `serve` reste disponible au runtime.
+
+## Version Facile
+
+Le dossier [`facile/`](facile/) contient le même CV réécrit en Rythme avec le
+framework **Facile** (rendu serveur, même style), déployé sur
+https://cv-lestage-facile-655f1c8087f8.herokuapp.com/. Voir
+[`facile/README.md`](facile/README.md).
