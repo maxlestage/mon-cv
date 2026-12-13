@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     /// URL du CV déployé sur Heroku. Change-la ici si l'app déménage.
-    private let url = URL(string: "https://cv-lestage-34d2c9ae1cb0.herokuapp.com")!
+    private let url = URL(string: "https://cv-lestage.onrender.com")!
 
     // Couleurs de la charte du CV.
     private let cream = Color(red: 0.969, green: 0.957, blue: 0.925) // #f7f4ec
