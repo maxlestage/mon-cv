@@ -37,6 +37,8 @@ Un bouton **Imprimer / PDF** génère une version propre via le navigateur.
 - Le site s'installe comme une application et se lit hors ligne (fiches
   d'installation et service worker dans `vite.config.ts`).
 - Pour un sous-dossier (GitHub Pages) : `BASE_PATH=/mon-cv/ bun run build`.
+- Chaque envoi sur `master` publie le site à l'adresse
+  https://maxlestage.github.io/mon-cv/ (`.github/workflows/pages.yml`).
 
 ## Déploiement Heroku
 
