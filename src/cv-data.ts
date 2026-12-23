@@ -61,8 +61,8 @@ export const cvData: CVData = {
     },
     {
       label: { fr: "CV en ligne", en: "Online CV" },
-      value: "cv-lestage.onrender.com",
-      href: "https://cv-lestage.onrender.com/#about",
+      value: "maxlestage.github.io/mon-cv",
+      href: "https://maxlestage.github.io/mon-cv/#about",
     },
     {
       label: { fr: "Localisation", en: "Location" },
