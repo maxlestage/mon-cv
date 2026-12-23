@@ -1,6 +1,6 @@
 # App iOS — CV Lestage (WKWebView)
 
-App iOS native minimale qui affiche le CV (`https://cv-lestage.onrender.com`)
+App iOS native minimale qui affiche le CV (`https://maxlestage.github.io/mon-cv/`)
 dans une `WKWebView` plein écran.
 
 Fonctionnalités :
