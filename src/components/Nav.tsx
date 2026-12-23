@@ -10,6 +10,8 @@ export interface NavItem {
 interface NavProps {
   items: NavItem[];
   active: string;
+  /** Chemin de l'accueil ; vide sur l'accueil lui-même. */
+  home?: string;
   locale: Locale;
   brand: string;
   navLabel: string;
@@ -20,6 +22,7 @@ interface NavProps {
 export function Nav({
   items,
   active,
+  home = "",
   locale,
   brand,
   navLabel,
@@ -50,7 +53,7 @@ export function Nav({
   return (
     <header className="topbar no-print">
       <div className="topbar-inner">
-        <a href="#top" className="topbar-mark" aria-label={brand}>
+        <a href={home || "#top"} className="topbar-mark" aria-label={brand}>
           {mark}
         </a>
         <button
@@ -76,7 +79,7 @@ export function Nav({
             <li key={it.id}>
               <a
                 ref={i === 0 ? firstLinkRef : undefined}
-                href={`#${it.id}`}
+                href={`${home}#${it.id}`}
                 aria-current={active === it.id ? "true" : undefined}
                 onClick={() => setOpen(false)}
               >

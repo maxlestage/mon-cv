@@ -16,6 +16,7 @@ bun run dev      # serveur de dev → http://localhost:5173
 | `bun run dev`     | Serveur de développement avec rechargement   |
 | `bun run build`   | Vérifie les types puis construit dans `dist` |
 | `bun run preview` | Prévisualise le build de production          |
+| `bun run verifier` | Vérifie `dist` : pages, pied de page, application |
 
 ## Personnaliser le CV
 
@@ -27,6 +28,15 @@ Modifie ce fichier uniquement — aucun autre changement de code nécessaire.
 - `uiStrings` : libellés des sections et du bouton d'impression
 
 Un bouton **Imprimer / PDF** génère une version propre via le navigateur.
+
+## Pages, pied de page et application
+
+- Trois pages : le CV (`index.html`), les mentions légales
+  (`mentions-legales.html`) et la page hors ligne (`offline.html`).
+- Le pied de page est commun : textes et liens dans `src/footer-data.ts`.
+- Le site s'installe comme une application et se lit hors ligne (fiches
+  d'installation et service worker dans `vite.config.ts`).
+- Pour un sous-dossier (GitHub Pages) : `BASE_PATH=/mon-cv/ bun run build`.
 
 ## Déploiement Heroku
 

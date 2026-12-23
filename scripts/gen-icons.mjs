@@ -21,15 +21,21 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" vi
   <rect x="158" y="388" width="196" height="22" rx="11" fill="url(#g)"/>
 </svg>`;
 
+// Icône « maskable » : Android la découpe en rond, le dessin tient dans les 80 % du centre.
+const maskable = svg
+  .replace("<!-- \"M\"", '<g transform="translate(256 256) scale(0.78) translate(-256 -267)"><!-- "M"')
+  .replace("</svg>", "</g></svg>");
+
 const sizes = [
   { name: "pwa-512.png", size: 512 },
+  { name: "pwa-maskable-512.png", size: 512, source: maskable },
   { name: "pwa-192.png", size: 192 },
   { name: "apple-touch-icon.png", size: 180 },
   { name: "favicon.png", size: 64 },
 ];
 
-for (const { name, size } of sizes) {
-  const png = new Resvg(svg, { fitTo: { mode: "width", value: size } })
+for (const { name, size, source = svg } of sizes) {
+  const png = new Resvg(source, { fitTo: { mode: "width", value: size } })
     .render()
     .asPng();
   writeFileSync(resolve(outDir, name), png);

@@ -1,19 +1,12 @@
 import { useEffect, useState } from "react";
 import { cvData, uiStrings } from "./cv-data";
 import { useI18n } from "./i18n";
-import { Nav, type NavItem } from "./components/Nav";
+import { Nav } from "./components/Nav";
 import { Expandable } from "./components/Expandable";
 import { BottomCTAs } from "./components/BottomCTAs";
+import { Footer } from "./components/Footer";
+import { NAV_ITEMS } from "./nav-items";
 
-const NAV_ITEMS: NavItem[] = [
-  { id: "about", label: uiStrings.brief },
-  { id: "experience", label: uiStrings.sections.experience },
-  { id: "formation", label: uiStrings.sections.education },
-  { id: "competences", label: uiStrings.sections.skills },
-  { id: "atouts", label: uiStrings.sections.strengths },
-  { id: "autres", label: uiStrings.sections.otherExperience },
-  { id: "contact", label: uiStrings.contact },
-];
 const NAV_IDS = NAV_ITEMS.map((i) => i.id);
 
 function Portrait({ src, alt }: { src: string; alt: string }) {
@@ -272,13 +265,9 @@ export default function App() {
             ))}
           </ul>
         </section>
-
-        <footer className="footer no-print">
-          <span>
-            <em>Maxime Lestage</em> — {new Date().getFullYear()}
-          </span>
-        </footer>
       </main>
+
+      <Footer />
 
       <BottomCTAs
         downloadLabel={downloadCV[locale]}
